@@ -1,0 +1,10 @@
+com\mechanicapp\entity\ServiceAuto.class
+com\mechanicapp\ejb\StatusService.class
+com\mechanicapp\ejb\ServiceAutoService.class
+com\mechanicapp\servlet\StatusServlet.class
+com\mechanicapp\servlet\HomeServlet.class
+com\mechanicapp\entity\Proprietar.class
+com\mechanicapp\servlet\ProprietarServlet.class
+com\mechanicapp\ejb\ProprietarService.class
+com\mechanicapp\entity\StatusReparatie.class
+com\mechanicapp\servlet\ServiceAutoServlet.class

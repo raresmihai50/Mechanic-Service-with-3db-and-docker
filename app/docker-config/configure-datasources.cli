@@ -1,0 +1,27 @@
+# ATENȚIE: Am eliminat comenzile redundante de înregistrare a driverului (care dădeau WFLYCTL0212)
+# și am adăugat comenzi noi bazate pe denumirea Driverului ca Modul.
+
+# 1. INREGISTRAREA DRIVERELOR (Legarea Modulului la Subsistem)
+
+# Driver PostgreSQL (folosim modulul org.postgresql)
+/subsystem=datasources/jdbc-driver=postgresql-driver:add(driver-module-name=org.postgresql, driver-class-name=org.postgresql.Driver)
+
+# Driver MSSQL (folosim modulul com.microsoft.sqlserver)
+/subsystem=datasources/jdbc-driver=mssql-driver:add(driver-module-name=com.microsoft.sqlserver, driver-class-name=com.microsoft.sqlserver.jdbc.SQLServerDriver)
+
+# Driver Oracle (folosim modulul com.oracle)
+/subsystem=datasources/jdbc-driver=oracle-driver:add(driver-module-name=com.oracle, driver-class-name=oracle.jdbc.OracleDriver)
+
+
+# 2. DEFINIREA DATA SOURCE-URILOR
+
+# PostgreSQL DS
+data-source add --name=PostgreSQLDS --jndi-name=java:jboss/datasources/PostgreSQLDS --driver-name=postgresql-driver --connection-url=jdbc:postgresql://postgres:5432/testdb --user-name=admin --password=StrongPass123! --min-pool-size=5 --max-pool-size=20 --enabled=true
+
+# MSSQL DS
+data-source add --name=MSSQLDS --jndi-name=java:jboss/datasources/MSSQLDS --driver-name=mssql-driver --connection-url=jdbc:sqlserver://mssql:1433;databaseName=master;encrypt=false;trustServerCertificate=true --user-name=sa --password=StrongPass123! --min-pool-size=5 --max-pool-size=20 --enabled=true
+
+# Oracle DS (FIXAT: Folosim utilizatorul de sistem pentru a evita ORA-01017)
+data-source add --name=OracleDS --jndi-name=java:jboss/datasources/OracleDS --driver-name=oracle-driver --connection-url=jdbc:oracle:thin:@//oracle-db:1521/XEPDB1 --user-name=system --password=StrongPass123! --min-pool-size=5 --max-pool-size=20 --enabled=true
+
+:reload

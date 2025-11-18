@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="2.2" xmlns="http://xmlns.jcp.org/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/persistence
+             http://xmlns.jcp.org/xml/ns/persistence/persistence_2_2.xsd">
+
+    <!-- PostgreSQL - Proprietari / Masini -->
+    <persistence-unit name="PostgreSQLPU" transaction-type="JTA">
+        <jta-data-source>java:jboss/datasources/PostgreSQLDS</jta-data-source>
+        <class>com.mechanicapp.entity.Proprietar</class>
+        <properties>
+            <property name="javax.persistence.schema-generation.database.action" value="create"/>
+            <property name="hibernate.dialect" value="org.hibernate.dialect.PostgreSQLDialect"/>
+            <property name="hibernate.show_sql" value="true"/>
+            <property name="hibernate.format_sql" value="true"/>
+        </properties>
+    </persistence-unit>
+
+    <!-- MSSQL - Service Auto -->
+    <persistence-unit name="MSSQLPU" transaction-type="JTA">
+        <jta-data-source>java:jboss/datasources/MSSQLDS</jta-data-source>
+        <class>com.mechanicapp.entity.ServiceAuto</class>
+        <properties>
+            <property name="javax.persistence.schema-generation.database.action" value="create"/>
+            <property name="hibernate.dialect" value="org.hibernate.dialect.SQLServerDialect"/>
+            <property name="hibernate.show_sql" value="true"/>
+            <property name="hibernate.format_sql" value="true"/>
+        </properties>
+    </persistence-unit>
+
+    <!-- Oracle - Status Reparatie -->
+    <persistence-unit name="OraclePU" transaction-type="JTA">
+        <jta-data-source>java:jboss/datasources/OracleDS</jta-data-source>
+        <class>com.mechanicapp.entity.StatusReparatie</class>
+        <properties>
+            <property name="javax.persistence.schema-generation.database.action" value="create"/>
+            <property name="hibernate.dialect" value="org.hibernate.dialect.Oracle12cDialect"/>
+            <property name="hibernate.show_sql" value="true"/>
+            <property name="hibernate.format_sql" value="true"/>
+        </properties>
+    </persistence-unit>
+</persistence>
